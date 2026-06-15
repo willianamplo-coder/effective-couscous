@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checklist Inteligente Universal V7</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--line:#dbe3ef;--brand:#0f172a;--accent:#2563eb;--ok:#16a34a;--warn:#ca8a04;--bad:#dc2626;--soft:#eef2ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:22px 18px;position:sticky;top:0;z-index:5;box-shadow:0 6px 24px rgba(15,23,42,.18)}
+header h1{font-size:20px;margin:0 0 6px}header p{font-size:13px;margin:0;color:#dbeafe}.wrap{max-width:1180px;margin:0 auto;padding:18px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(15,23,42,.06)}
+.card h2{font-size:17px;margin:0 0 10px}.card h3{font-size:14px;margin:14px 0 8px;color:#0f172a}.muted{color:var(--muted);font-size:13px;line-height:1.45}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.stack{display:flex;flex-direction:column;gap:10px}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:10px 13px;background:#e2e8f0;color:#0f172a;font-weight:700;cursor:pointer}button.primary{background:var(--accent);color:#fff}button.dark{background:var(--brand);color:#fff}button.ok{background:var(--ok);color:#fff}button.warn{background:var(--warn);color:#fff}button.bad{background:var(--bad);color:#fff}button:disabled{opacity:.55;cursor:not-allowed}input,select,textarea{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--text);width:100%}textarea{min-height:140px;resize:vertical}.mini{font-size:12px;padding:7px 9px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:#eef2ff;color:#1e40af;font-size:12px;font-weight:700}.status{padding:8px 10px;border-radius:12px;background:#f8fafc;border:1px dashed var(--line);font-size:13px}.status strong{color:#0f172a}.hidden{display:none!important}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.questions{max-height:440px;overflow:auto;padding-right:4px}.qitem{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}.qitem textarea{min-height:80px}.qtop{display:flex;justify-content:space-between;gap:10px;align-items:start}.qtext{font-weight:700;font-size:14px}.badge{font-size:11px;border-radius:999px;padding:4px 8px;background:#f1f5f9;color:#334155;white-space:nowrap}.badge.sanada{background:#dcfce7;color:#166534}.badge.parcial{background:#fef9c3;color:#854d0e}.badge.nao{background:#fee2e2;color:#991b1b}.audioBlock{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#f8fafc}.audioBlock audio{width:100%;margin:8px 0}.transcript{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:10px;border-radius:12px;max-height:180px;overflow:auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tab{background:#e2e8f0}.tab.active{background:#0f172a;color:#fff}.dangerBox{border:1px solid #fecaca;background:#fff1f2;color:#7f1d1d;padding:10px;border-radius:12px}.successBox{border:1px solid #bbf7d0;background:#f0fdf4;color:#14532d;padding:10px;border-radius:12px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#f1f5f9;border-radius:8px;padding:2px 5px}.float{position:fixed;right:16px;bottom:16px;z-index:10;box-shadow:0 12px 30px rgba(15,23,42,.25)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.wrap{padding:12px}header{position:static}.card{border-radius:14px}.row>*{flex:1 1 100%}button{width:100%}.mini{width:auto}.qtop{flex-direction:column}.float{right:12px;bottom:12px;width:auto}}
+@media print{header,.noPrint,.float{display:none!important}body{background:#fff}.wrap{padding:0}.grid{display:block}.card{box-shadow:none;border:0}.hidden{display:block!important}.questions{max-height:none;overflow:visible}.qitem{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Checklist Inteligente Universal V7</h1>
+  <p>Grave blocos de áudio, transcreva por API com alta precisão e preencha perguntas de qualquer assunto.</p>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <main class="stack">
+      <section class="card noPrint">
+        <div class="section-title"><h2>1) Configuração de alta precisão</h2><span class="pill">Novo fluxo</span></div>
+        <p class="muted">Esta versão não depende da transcrição ao vivo do navegador. Ela grava o áudio e transcreve por API. Para teste, a chave fica apenas no seu navegador. Para uso profissional, o ideal é criar um servidor local/privado.</p>
+        <div class="dangerBox"><strong>Atenção:</strong> não use em computador de terceiros. Evite salvar sua chave em máquinas compartilhadas.</div>
+        <div class="row" style="margin-top:10px">
+          <div style="flex:2"><label>OpenAI API Key</label><input id="apiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
+          <div><label>Modelo transcrição</label><select id="transcribeModel"><option>gpt-4o-transcribe</option><option>gpt-4o-mini-transcribe</option><option>whisper-1</option></select></div>
+          <div><label>Modelo análise</label><input id="analysisModel" value="gpt-4o-mini"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="mini" id="saveKeyBtn">Salvar chave neste navegador</button>
+          <button class="mini" id="clearKeyBtn">Apagar chave salva</button>
+          <button class="mini" id="testApiBtn">Testar API</button>
+        </div>
+        <div id="apiStatus" class="status" style="margin-top:10px">Status: aguardando configuração.</div>
+      </section>
+
+      <section class="card noPrint">
+        <h2>2) Gravação em blocos</h2>
+        <p class="muted">Escolha blocos menores para evitar arquivos grandes. Em palestra, eu começaria com 3 minutos.</p>
+        <div class="row">
+          <div><label>Duração do bloco</label><select id="blockSeconds"><option value="60">1 minuto</option><option value="180" selected>3 minutos</option><option value="300">5 minutos</option><option value="600">10 minutos</option></select></div>
+          <div><label>Qualidade</label><select id="mimePref"><option value="audio/webm">WebM/Opus</option><option value="audio/mp4">MP4/M4A se suportado</option></select></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="micBtn">Testar microfone</button>
+          <button class="primary" id="startRecBtn">Iniciar gravação</button>
+          <button class="bad" id="stopRecBtn" disabled>Parar gravação</button>
+          <button id="manualChunkBtn" disabled>Fechar bloco agora</button>
+        </div>
+        <div id="recStatus" class="status" style="margin-top:10px">Status: gravação parada.</div>
+      </section>
+
+      <section class="card noPrint">
+        <div class="section-title"><h2>3) Importar arquivos</h2><button class="mini" id="downloadTemplateBtn">Baixar modelo TXT</button></div>
+        <div class="row">
+          <div><label>Subir checklist/modelo</label><input id="checklistFile" type="file" accept=".txt,.csv,.json"></div>
+          <div><label>Subir áudio pronto</label><input id="audioFile" type="file" accept="audio/*,video/mp4,video/*"></div>
+          <div><label>Subir transcrição TXT</label><input id="transcriptFile" type="file" accept=".txt,.md,.csv"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><h2>Blocos de áudio e transcrições</h2><button class="mini noPrint" id="clearBlocksBtn">Limpar blocos</button></div>
+        <div id="blocks"></div>
+      </section>
+    </main>
+
+    <aside class="stack">
+      <section class="card">
+        <div class="section-title"><h2>Perguntas do checklist</h2><button class="mini noPrint" id="toggleQuestionsBtn">Abrir perguntas</button></div>
+        <p class="muted noPrint">Por padrão, as perguntas ficam recolhidas para deixar a tela limpa.</p>
+        <div id="questionsPanel" class="questions hidden"></div>
+        <div class="row noPrint" style="margin-top:10px">
+          <button id="addQuestionBtn">Adicionar pergunta</button>
+          <button id="analyzeAllBtn" class="ok">Preencher com transcrições</button>
+        </div>
+      </section>
+      <section class="card noPrint">
+        <h2>Exportar</h2>
+        <div class="row"><button id="exportJsonBtn">Baixar JSON</button><button id="printBtn" class="dark">Imprimir / PDF</button></div>
+        <p class="muted">O PDF inclui perguntas, respostas e ações práticas.</p>
+      </section>
+      <section class="card">
+        <h2>Resumo do status</h2>
+        <div id="summary" class="status">Nenhuma análise feita ainda.</div>
+      </section>
+    </aside>
+  </div>
+</div>
+<button class="float dark noPrint" id="floatQuestionsBtn">Perguntas</button>
+<script>
+const $=id=>document.getElementById(id);
+let questions=[
+ {tema:'Compra a prazo',pergunta:'Como conseguir comprar da China a prazo de forma segura?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Compra a prazo',pergunta:'Quais garantias o fornecedor chinês costuma exigir para conceder prazo?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Fornecedor presencial',pergunta:'Como abordar fornecedores chineses presencialmente em feiras?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Fornecedor online',pergunta:'Qual a melhor abordagem online para fornecedores no Alibaba, WeChat ou e-mail?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Fornecedor',pergunta:'Como identificar se o fornecedor é fábrica real, trading company ou intermediário?',status:'não respondida',resposta:'',acao:''},
+ {tema:'NCM e impostos',pergunta:'Qual processo seguro para validar NCM, impostos e tratamento administrativo antes da compra?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Logística',pergunta:'Como evitar custos ocultos em frete, armazenagem, demurrage, detention e despesas no destino?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Documentos',pergunta:'Como revisar Commercial Invoice, Packing List e BL antes do embarque?',status:'não respondida',resposta:'',acao:''},
+ {tema:'Qualidade',pergunta:'Quando contratar inspeção pré-embarque e o que precisa constar no checklist de inspeção?',status:'não respondida',resposta:'',acao:''}
+];
+let blocks=[]; let stream=null, recorder=null, recTimer=null, blockStart=0, dataBuffer=[];
+function persist(){localStorage.setItem('ciu_v7_questions',JSON.stringify(questions));localStorage.setItem('ciu_v7_blocks_meta',JSON.stringify(blocks.map(b=>({...b,blob:null,url:null}))));}
+function load(){try{const q=localStorage.getItem('ciu_v7_questions');if(q)questions=JSON.parse(q);const k=localStorage.getItem('openai_api_key');if(k)$('apiKey').value=k;}catch(e){}}
+function renderQuestions(){const panel=$('questionsPanel');panel.innerHTML='';questions.forEach((q,i)=>{const cls=q.status.includes('sanada')?'sanada':q.status.includes('parcial')?'parcial':'nao';const div=document.createElement('div');div.className='qitem';div.innerHTML=`<div class="qtop"><div><div class="badge">${escapeHtml(q.tema||'Geral')}</div><div class="qtext" style="margin-top:6px">${escapeHtml(q.pergunta)}</div></div><span class="badge ${cls}">${escapeHtml(q.status)}</span></div><label>Status</label><select data-i="${i}" data-f="status"><option ${q.status==='não respondida'?'selected':''}>não respondida</option><option ${q.status==='parcial'?'selected':''}>parcial</option><option ${q.status==='sanada'?'selected':''}>sanada</option></select><label>Resposta</label><textarea data-i="${i}" data-f="resposta">${escapeHtml(q.resposta||'')}</textarea><label>Ação prática</label><textarea data-i="${i}" data-f="acao">${escapeHtml(q.acao||'')}</textarea><button class="mini bad noPrint" data-del="${i}">Excluir</button>`;panel.appendChild(div);});
+ panel.querySelectorAll('[data-f]').forEach(el=>el.onchange=el.oninput=()=>{questions[el.dataset.i][el.dataset.f]=el.value;updateSummary();persist();});
+ panel.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=()=>{questions.splice(+btn.dataset.del,1);renderQuestions();updateSummary();persist();});updateSummary();}
+function renderBlocks(){const root=$('blocks');root.innerHTML='';if(!blocks.length){root.innerHTML='<p class="muted">Nenhum bloco ainda.</p>';return}blocks.forEach((b,i)=>{const div=document.createElement('div');div.className='audioBlock';div.innerHTML=`<div class="section-title"><strong>Bloco ${i+1} — ${escapeHtml(b.name)}</strong><span class="badge">${b.size?formatBytes(b.size):''}</span></div>${b.url?`<audio controls src="${b.url}"></audio>`:''}<div class="row noPrint"><button class="mini primary" data-transcribe="${i}">Transcrever este bloco</button><button class="mini ok" data-analyze="${i}">Analisar este texto</button>${b.url?`<a download="${escapeAttr(b.name)}" href="${b.url}"><button class="mini" type="button">Baixar áudio</button></a>`:''}<button class="mini bad" data-remove="${i}">Remover</button></div><label>Transcrição</label><textarea data-tx="${i}" placeholder="A transcrição aparecerá aqui ou você pode colar o texto manualmente.">${escapeHtml(b.transcript||'')}</textarea>`;root.appendChild(div);});
+ root.querySelectorAll('[data-transcribe]').forEach(btn=>btn.onclick=()=>transcribeBlock(+btn.dataset.transcribe));
+ root.querySelectorAll('[data-analyze]').forEach(btn=>btn.onclick=()=>analyzeTranscript(blocks[+btn.dataset.analyze].transcript||''));
+ root.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=()=>{const b=blocks[+btn.dataset.remove];if(b.url)URL.revokeObjectURL(b.url);blocks.splice(+btn.dataset.remove,1);renderBlocks();persist();});
+ root.querySelectorAll('[data-tx]').forEach(el=>el.oninput=()=>{blocks[+el.dataset.tx].transcript=el.value;persist();});}
+function updateSummary(){let s={sanada:0,parcial:0,nao:0};questions.forEach(q=>{if(q.status==='sanada')s.sanada++;else if(q.status==='parcial')s.parcial++;else s.nao++;});$('summary').innerHTML=`Perguntas: <strong>${questions.length}</strong><br>Sanadas: <strong>${s.sanada}</strong> | Parciais: <strong>${s.parcial}</strong> | Pendentes: <strong>${s.nao}</strong><br>Blocos: <strong>${blocks.length}</strong>`;}
+function escapeHtml(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}function escapeAttr(s){return String(s??'').replace(/"/g,'&quot;')}function formatBytes(n){if(!n)return'';if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';return(n/1048576).toFixed(1)+' MB'}
+function setStatus(msg,ok=false){$('apiStatus').innerHTML=msg;$('apiStatus').className=ok?'successBox':'status'}
+$('saveKeyBtn').onclick=()=>{if($('apiKey').value.trim()){localStorage.setItem('openai_api_key',$('apiKey').value.trim());setStatus('Chave salva neste navegador.',true)}};
+$('clearKeyBtn').onclick=()=>{localStorage.removeItem('openai_api_key');$('apiKey').value='';setStatus('Chave apagada.')};
+$('testApiBtn').onclick=async()=>{const key=$('apiKey').value.trim();if(!key)return setStatus('Informe a API Key.');setStatus('Testando API...');try{const r=await fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+key}});if(!r.ok)throw new Error(await r.text());setStatus('API conectada com sucesso.',true)}catch(e){setStatus('Falha ao testar API: '+e.message)}};
+$('micBtn').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());$('recStatus').innerHTML='Microfone liberado.'}catch(e){$('recStatus').innerHTML='Falha no microfone: '+e.message}};
+function supportedMime(){const pref=$('mimePref').value;const options=[pref,'audio/webm;codecs=opus','audio/webm','audio/mp4','audio/mpeg'];return options.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x))||''}
+$('startRecBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});dataBuffer=[];const mime=supportedMime();recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);recorder.ondataavailable=e=>{if(e.data&&e.data.size>0)addBlock(e.data)};recorder.onstop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());stream=null;clearInterval(recTimer);$('startRecBtn').disabled=false;$('stopRecBtn').disabled=true;$('manualChunkBtn').disabled=true;$('recStatus').innerHTML='Gravação parada.'};const secs=+$('blockSeconds').value;recorder.start(secs*1000);blockStart=Date.now();$('startRecBtn').disabled=true;$('stopRecBtn').disabled=false;$('manualChunkBtn').disabled=false;$('recStatus').innerHTML='Gravando em blocos de '+secs+' segundos...';recTimer=setInterval(()=>{$('recStatus').innerHTML='Gravando... tempo no bloco atual: '+Math.floor((Date.now()-blockStart)/1000)+'s'},1000)}catch(e){$('recStatus').innerHTML='Falha ao iniciar gravação: '+e.message}};
+$('stopRecBtn').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop()};
+$('manualChunkBtn').onclick=()=>{if(recorder&&recorder.state==='recording'){recorder.requestData();blockStart=Date.now();}};
+function addBlock(blob,name){const ext=(blob.type||'audio/webm').includes('mp4')?'m4a':'webm';const b={name:name||`audio_bloco_${String(blocks.length+1).padStart(2,'0')}.${ext}`,blob,url:URL.createObjectURL(blob),size:blob.size,type:blob.type,transcript:''};blocks.push(b);renderBlocks();updateSummary();persist();}
+async function transcribeBlock(i){const b=blocks[i];const key=$('apiKey').value.trim();if(!key)return alert('Informe sua OpenAI API Key.');if(!b.blob)return alert('Este bloco não tem áudio carregado nesta sessão. Suba o arquivo novamente.');setStatus('Transcrevendo bloco '+(i+1)+'...');const fd=new FormData();fd.append('file',b.blob,b.name);fd.append('model',$('transcribeModel').value);fd.append('language','pt');fd.append('prompt','Vocabulário esperado: importação, China, fornecedor, NCM, Incoterm, FOB, CIF, EXW, FCA, FCL, LCL, DUIMP, Siscomex, drawback, demurrage, detention, free time, Commercial Invoice, Packing List, Bill of Lading, BL, carta de crédito, pagamento a prazo, Alibaba, WeChat, inspeção, MOQ, lead time.');try{const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+key},body:fd});if(!r.ok)throw new Error(await r.text());const j=await r.json();b.transcript=j.text||JSON.stringify(j,null,2);renderBlocks();setStatus('Bloco '+(i+1)+' transcrito.',true);persist();}catch(e){setStatus('Erro na transcrição: '+e.message)}}
+async function analyzeTranscript(text){if(!text.trim())return alert('Não há transcrição para analisar.');const key=$('apiKey').value.trim();if(!key)return alert('Informe sua OpenAI API Key.');setStatus('Analisando transcrição e preenchendo checklist...');const compact=questions.map((q,i)=>({id:i,tema:q.tema,pergunta:q.pergunta,status_atual:q.status}));const prompt=`Você é um analista de reuniões/palestras. Analise a transcrição e diga quais perguntas do checklist foram respondidas. Responda SOMENTE JSON válido no formato {"updates":[{"id":0,"status":"sanada|parcial|não respondida","resposta":"resumo fiel e prático","acao":"ação prática recomendada"}]}. Não invente resposta: se não houver evidência suficiente, use parcial ou não respondida. Checklist: ${JSON.stringify(compact)} Transcrição: ${text}`;
+try{const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({model:$('analysisModel').value.trim()||'gpt-4o-mini',response_format:{type:'json_object'},messages:[{role:'system',content:'Responda apenas JSON válido em português do Brasil.'},{role:'user',content:prompt}],temperature:0.1})});if(!r.ok)throw new Error(await r.text());const j=await r.json();const content=j.choices?.[0]?.message?.content||'{}';const data=JSON.parse(content);(data.updates||[]).forEach(u=>{if(questions[u.id]){if(u.status)questions[u.id].status=u.status;if(u.resposta)questions[u.id].resposta=(questions[u.id].resposta?questions[u.id].resposta+'\n\n':'')+u.resposta;if(u.acao)questions[u.id].acao=(questions[u.id].acao?questions[u.id].acao+'\n\n':'')+u.acao;}});renderQuestions();setStatus('Checklist atualizado com base na transcrição.',true);persist();}catch(e){setStatus('Erro na análise: '+e.message)}}
+$('analyzeAllBtn').onclick=()=>analyzeTranscript(blocks.map((b,i)=>`[Bloco ${i+1}]\n${b.transcript||''}`).join('\n\n'));
+$('toggleQuestionsBtn').onclick=$('floatQuestionsBtn').onclick=()=>{$('questionsPanel').classList.toggle('hidden');$('toggleQuestionsBtn').textContent=$('questionsPanel').classList.contains('hidden')?'Abrir perguntas':'Fechar perguntas'};
+$('addQuestionBtn').onclick=()=>{questions.push({tema:'Geral',pergunta:'Nova pergunta',status:'não respondida',resposta:'',acao:''});$('questionsPanel').classList.remove('hidden');renderQuestions();persist()};
+$('checklistFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();let arr=[];try{if(f.name.endsWith('.json')){const j=JSON.parse(txt);arr=Array.isArray(j)?j:(j.questions||j.perguntas||[]);arr=arr.map(x=>typeof x==='string'?{tema:'Geral',pergunta:x,status:'não respondida',resposta:'',acao:''}:{tema:x.tema||x.topic||'Geral',pergunta:x.pergunta||x.question||x.texto||'',status:x.status||'não respondida',resposta:x.resposta||'',acao:x.acao||''});}else{arr=txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).filter(l=>!l.startsWith('#')).map(l=>{let p=l.replace(/^[-*\d.)\s]+/,'');let parts=p.split(';');return{tema:parts.length>1?parts[0].trim():'Geral',pergunta:(parts.length>1?parts.slice(1).join(';'):p).trim(),status:'não respondida',resposta:'',acao:''}});}questions=arr.filter(x=>x.pergunta);renderQuestions();persist();alert('Checklist importado: '+questions.length+' perguntas.')}catch(err){alert('Erro ao importar checklist: '+err.message)}};
+$('audioFile').onchange=e=>{[...e.target.files].forEach(f=>addBlock(f,f.name));};
+$('transcriptFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;blocks.push({name:f.name,blob:null,url:null,size:f.size,type:'text/plain',transcript:await f.text()});renderBlocks();updateSummary();persist();};
+$('downloadTemplateBtn').onclick=()=>{const txt='# Modelo de checklist\n# Uma pergunta por linha. Você pode usar: Tema; Pergunta\nImportação; Como validar o fornecedor?\nFinanceiro; Qual o custo total da operação?\nComercial; Qual ação prática devo tomar depois da reunião?\n';download('modelo_checklist.txt',txt,'text/plain')};
+$('exportJsonBtn').onclick=()=>download('checklist_resultado.json',JSON.stringify({questions,transcripts:blocks.map(b=>({name:b.name,transcript:b.transcript}))},null,2),'application/json');
+$('printBtn').onclick=()=>window.print();$('clearBlocksBtn').onclick=()=>{if(confirm('Limpar todos os blocos?')){blocks.forEach(b=>b.url&&URL.revokeObjectURL(b.url));blocks=[];renderBlocks();updateSummary();persist();}};
+function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').catch(()=>{})}
+load();renderQuestions();renderBlocks();
+</script>
+</body>
+</html>
